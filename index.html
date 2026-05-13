@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RequestFlow Starter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Vibe-A-Thon Starter App</p>
+      <h1>RequestFlow</h1>
+      <p class="subtitle">A fictional request intake, recommendation, adjudication, and dashboard app.</p>
+    </div>
+    <div class="event-card">
+      <strong>Vibe-A-Thon</strong>
+      <span>Browser-based starter app</span>
+      <span>Fictional data only</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Submit a Request</h2>
+        <p>Use fictional data only. Do not enter real work, personal, government, controlled, or sensitive information.</p>
+      </div>
+      <form id="requestForm" class="request-form">
+        <label>Request Title <input id="title" type="text" placeholder="Example: Pizza for training event" required /></label>
+        <label>Request Type
+          <select id="requestType" required>
+            <option value="">Select a type</option>
+            <option value="Food">Food</option>
+            <option value="Room Setup">Room Setup</option>
+            <option value="IT Support">IT Support</option>
+            <option value="Supplies">Supplies</option>
+            <option value="Training Support">Training Support</option>
+          </select>
+        </label>
+        <label>Number of Attendees <input id="attendees" type="number" min="1" placeholder="30" required /></label>
+        <label>Estimated Cost <input id="cost" type="number" min="0" placeholder="275" required /></label>
+        <label>Risk Level
+          <select id="risk" required>
+            <option value="">Select risk</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </label>
+        <label>Requested Date <input id="requestedDate" type="date" required /></label>
+        <label class="full-width">Justification <textarea id="justification" rows="4" placeholder="Explain why this fictional request is needed." required></textarea></label>
+        <button type="submit">Submit Request</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Dashboard Summary</h2><p>Summary updates as requests are submitted and adjudicated.</p></div>
+      <div id="dashboard" class="dashboard-grid"></div>
+    </section>
+
+    <section class="panel full-panel">
+      <div class="section-heading"><h2>Request Queue</h2><p>Review the app recommendation, then make a final adjudication decision.</p></div>
+      <div class="queue-tools">
+        <input id="searchInput" type="search" placeholder="Search requests..." />
+        <select id="statusFilter">
+          <option value="All">All statuses</option>
+          <option value="Submitted">Submitted</option>
+          <option value="Approved">Approved</option>
+          <option value="Needs More Info">Needs More Info</option>
+          <option value="Denied">Denied</option>
+          <option value="Escalated">Escalated</option>
+        </select>
+      </div>
+      <div id="requestList" class="request-list"></div>
+    </section>
+  </main>
+  <footer class="app-footer">Personal devices, public internet, free browser-based tools, and fictional data only.</footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
